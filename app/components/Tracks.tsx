@@ -102,10 +102,10 @@ function TrackCard({ track, index }: { track: Track; index: number }) {
         
         {/* Artwork Image */}
         <div className="relative mb-6 w-full aspect-square border border-white/20 overflow-hidden bg-black/80">
-          <img 
+        <img 
             src={track.coverUrl} 
             alt={track.title} 
-            className="h-full w-full object-cover grayscale opacity-70 transition-all duration-500 group-hover:grayscale-0 group-hover:opacity-100"
+            className="h-full w-full object-cover transition-all duration-500 sm:opacity-70 sm:grayscale group-hover:opacity-100 group-hover:grayscale-0"
           />
           {/* Badge del tipo de track (EP, SINGLE) */}
           <div className="absolute left-2 top-2 bg-black/90 border border-white/20 px-2 py-1 font-mono text-[9px] uppercase tracking-widest text-white backdrop-blur-sm">

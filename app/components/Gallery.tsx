@@ -43,7 +43,7 @@ export default function Gallery() {
             <img
               src={shot.imgSrc}
               alt={shot.tag}
-              className="block w-full h-auto opacity-60 transition-all duration-500 group-hover:scale-105 group-hover:opacity-100 grayscale group-hover:grayscale-0"
+              className="block w-full h-auto transition-all duration-500 group-hover:scale-105 sm:opacity-60 sm:grayscale group-hover:opacity-100 group-hover:grayscale-0"
             />
             
             {/* Las scanlines ahora van por encima de la foto */}

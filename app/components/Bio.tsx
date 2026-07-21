@@ -36,7 +36,8 @@ export default function Bio() {
 
       <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr]">
         {/* Terminal readout — reveals line-by-line */}
-        <TechFrame className="scanlines overflow-hidden border border-white/15 bg-black/60 backdrop-blur-sm">
+        {/* Agregamos "group" al TechFrame */}
+        <TechFrame className="group scanlines overflow-hidden border border-white/15 bg-black/60 backdrop-blur-sm">
           <div className="flex items-center gap-2 border-b border-white/15 bg-white/5 px-4 py-2">
             <span className="h-2 w-2 rounded-full bg-white/30" />
             <span className="h-2 w-2 rounded-full bg-white/30" />
@@ -44,6 +45,22 @@ export default function Bio() {
             <span className="ml-3 font-mono text-[10px] uppercase tracking-[0.3em] text-white/40">
               /var/log/dxz.bio
             </span>
+          </div>
+
+          {/* Imagen de la Terminal */}
+          <div className="relative h-48 w-full overflow-hidden border-b border-white/15 sm:h-64">
+            <img 
+              src="https://res.cloudinary.com/dn4m0kr7j/image/upload/v1784599613/27_de_junio_daxiklez_.Detr%C3%A1s_de_cada_gran_atm%C3%B3sfera_hay_un_gran_esfuerzo._%EF%B8%8F_aparte_de_ser_2_diaokj.jpg" 
+              alt="Daxiklez Live"
+              className="h-full w-full object-cover transition-all duration-500 sm:grayscale sm:opacity-70 group-hover:scale-105 group-hover:grayscale-0 group-hover:opacity-100"
+            />
+            {/* Decoración HUD */}
+            <div className="absolute bottom-2 left-2 flex items-center gap-2">
+               <span className="pulse-dot h-2 w-2 rounded-full bg-[--color-accent]" />
+               <span className="font-mono text-[9px] uppercase tracking-widest text-[--color-accent] drop-shadow-md">
+                 UPLINK_ESTABLISHED
+               </span>
+            </div>
           </div>
 
           <div className="space-y-1 p-5 font-mono text-[13px] leading-relaxed sm:p-7">
@@ -62,7 +79,7 @@ export default function Bio() {
                       : "text-white/80"
                 }
               >
-                {line || " "}
+                {line || " "}
                 {i === LOG_LINES.length - 1 && (
                   <span className="caret ml-1 inline-block h-3.5 w-2 translate-y-0.5 bg-white" />
                 )}
@@ -72,7 +89,22 @@ export default function Bio() {
         </TechFrame>
 
         {/* Spec sheet */}
-        <div className="flex flex-col gap-px border border-white/15 bg-white/10">
+        {/* Agregamos "group" y "overflow-hidden" al contenedor */}
+        <div className="group flex flex-col gap-px overflow-hidden border border-white/15 bg-white/10">
+          
+          {/* Imagen del Dossier */}
+          <div className="relative h-48 w-full overflow-hidden bg-black sm:h-56">
+            <img 
+              src="https://res.cloudinary.com/dn4m0kr7j/image/upload/v1784599891/Firefly_wdn5p8.jpg" 
+              alt="Daxiklez Profile"
+              className="h-full w-full object-cover transition-all duration-500 sm:grayscale sm:opacity-70 group-hover:scale-105 group-hover:grayscale-0 group-hover:opacity-100"
+            />
+            {/* Etiqueta HUD */}
+            <div className="absolute right-2 top-2 border border-white/20 bg-black/80 px-2 py-1 font-mono text-[9px] uppercase tracking-widest text-white">
+              IMG_REF: 001_A
+            </div>
+          </div>
+
           {DOSSIER.map((row, i) => (
             <motion.div
               key={row.k}
