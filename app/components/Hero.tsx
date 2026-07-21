@@ -34,16 +34,16 @@ export default function Hero() {
           transition={{ duration: 0.6 }}
           className="mb-10 flex flex-wrap items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.3em] text-white/50"
         >
-          <span className="flex items-center gap-2">
+          {/*<span className="flex items-center gap-2">
             <span className="pulse-dot inline-block h-1.5 w-1.5 rounded-full bg-[--color-accent]" />
             SIGNAL // LIVE
           </span>
           <span className="hidden sm:inline">LAT 28.3988 · LON -106.9005</span>
-          <span>REL 4.2.6</span>
+          <span>REL 4.2.6</span>*/}
         </motion.div>
 
         <div className="relative">
-          <Bracket className="mb-5 block">ARTIST_PROFILE // TECHNO_DIV</Bracket>
+          {/*<Bracket className="mb-5 block">ARTIST_PROFILE // TECHNO_DIV</Bracket>*/}
 
           {/* Distressed / glitchy display name */}
           <motion.h1
