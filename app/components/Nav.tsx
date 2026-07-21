@@ -29,9 +29,14 @@ export default function Nav() {
     >
       <a
         href="#top"
-        className="font-display text-sm font-bold uppercase tracking-[0.3em] text-glow"
+        className="flex items-center opacity-90 transition-opacity hover:opacity-100 drop-shadow-[0_0_8px_rgba(255,255,255,0.2)]"
       >
-        DXZ<span className="text-[--color-accent]">_</span>
+        <img 
+          // Usando la misma URL del logo que pusiste en el SplashScreen
+          src="https://res.cloudinary.com/dn4m0kr7j/image/upload/v1784594922/DXZ_j03wyn.png" 
+          alt="DXZ Logo" 
+          className="h-6 w-auto sm:h-7" // h-6 controla la altura (24px). Cámbialo a h-8 si lo quieres más grande.
+        />
       </a>
 
       <div className="flex items-center gap-5 font-mono text-[10px] uppercase tracking-[0.3em] text-white/60 sm:gap-8">

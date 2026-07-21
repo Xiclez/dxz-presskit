@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
+import emailjs from "@emailjs/browser";
 import { SectionHeader, Barcode } from "./ui/TechDeco";
 
 type Field = { key: string; label: string; placeholder: string; type?: string };
@@ -16,11 +17,31 @@ const FIELDS: Field[] = [
 export default function Booking() {
   const [data, setData] = useState<Record<string, string>>({});
   const [sent, setSent] = useState(false);
+  const [isSending, setIsSending] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Demo-only: no backend wired. Confirm the "transmission" locally.
-    setSent(true);
+    setIsSending(true);
+
+    try {
+      await emailjs.send(
+        "service_dr8f0sf", 
+        "template_47d7b3z", 
+        {
+          name: data.name,
+          email: data.email,
+          date: data.date,
+          message: data.message,
+        },
+        "17W-MUxP57Ev7R4b1"   
+      );
+      setSent(true);
+    } catch (error) {
+      console.error("Error en la transmisión:", error);
+      alert("SYS_ERROR: Uplink failed. Please try again.");
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
@@ -109,13 +130,16 @@ export default function Booking() {
 
               <button
                 type="submit"
-                className="group mt-4 flex w-full items-center justify-center gap-3 border border-white bg-transparent py-4 font-mono text-xs uppercase tracking-[0.3em] text-white transition-colors duration-300 hover:bg-white hover:text-black"
+                disabled={isSending}
+                className="group mt-4 flex w-full items-center justify-center gap-3 border border-white bg-transparent py-4 font-mono text-xs uppercase tracking-[0.3em] text-white transition-colors duration-300 hover:bg-white hover:text-black disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-[--color-accent] group-hover:bg-black" />
-                EXECUTE // SEND_REQUEST
-                <span className="transition-transform duration-300 group-hover:translate-x-1">
-                  →
-                </span>
+                <span className={`pulse-dot h-1.5 w-1.5 rounded-full bg-[--color-accent] ${isSending ? 'animate-ping' : 'group-hover:bg-black'}`} />
+                {isSending ? "EXECUTING // PLEASE_WAIT..." : "EXECUTE // SEND_REQUEST"}
+                {!isSending && (
+                  <span className="transition-transform duration-300 group-hover:translate-x-1">
+                    →
+                  </span>
+                )}
               </button>
             </form>
           )}
@@ -133,38 +157,5 @@ export default function Booking() {
         </motion.div>
       </div>
     </section>
-  );
-}
-
-export function Footer() {
-  const socials = ["SOUNDCLOUD", "RESIDENT_ADVISOR", "INSTAGRAM", "BANDCAMP"];
-  return (
-    <footer className="relative border-t border-white/15 px-6 py-10 sm:px-10 lg:px-16">
-      <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="font-display text-2xl font-bold uppercase tracking-tight text-glow">
-            DAXIKLEZ
-          </p>
-          <p className="mt-2 max-w-xs font-mono text-[10px] uppercase leading-relaxed tracking-[0.25em] text-white/40">
-            Press kit v4.2.6 — all assets © DAXIKLEZ {new Date().getFullYear()}. No
-            data retained. End of transmission.
-          </p>
-        </div>
-
-        <div className="flex flex-wrap gap-x-6 gap-y-2">
-          {socials.map((s) => (
-            <a
-              key={s}
-              href="#"
-              className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/50 transition-colors hover:text-white hover:text-glow"
-            >
-              {s}
-            </a>
-          ))}
-        </div>
-
-        <Barcode seed="DXZ-EOF-2026" height={26} className="opacity-70" />
-      </div>
-    </footer>
   );
 }
